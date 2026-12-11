@@ -19,7 +19,7 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv add livekit-plugins-gnani
 ```
 
-This will also install the [`gnani-vachana`](https://pypi.org/project/gnani-vachana/) core SDK as a dependency.
+The 0.5.5 adapter in this repository depends on the [`gnani-vachana`](https://pypi.org/project/gnani-vachana/) core SDK.
 
 ## Prerequisites
 
@@ -104,7 +104,7 @@ Frames must be sent at **real-time cadence**. See **[STT Realtime — PCM Specif
 - **REST synthesis** — single-request batch audio generation (`synthesize_method="rest"`)
 - **SSE streaming** — lower-latency chunked synthesis via Server-Sent Events (`synthesize_method="sse"`)
 - **WebSocket synthesis** — lowest-latency synthesis via `synthesize_method="websocket"` or the `stream()` method
-- **timbre-v2.0** — 4 voices: Pranav, Kaveri, Shubhra, Deepak (see [Available Voices](https://docs.gnani.ai/api/TTS/tts-sse#available-voices))
+- **timbre-v2.0** — 4 voices: Pranav, Kaveri, Shubhra, Deepak (see [Available Voices](#available-voices))
 - **timbre-v2.5** — 42 voices with `language` parameter for BCP-47 locale control (e.g. `hi-IN`, `en-IN`, `ta-IN`)
 - **Configurable output** — sample rate (8000–44100), encoding (linear_pcm, oggopus), container (raw, mp3, wav, mulaw, ogg)
 
@@ -136,7 +136,8 @@ For the full list of supported languages, see **[TTS — Supported Languages](ht
 
 ## Available Voices
 
-See the [official voice list](https://docs.gnani.ai/api/TTS/tts-sse#available-voices) for the latest supported voices.
+In [plugin 1.9.2](https://pypi.org/project/livekit-plugins-gnani/1.9.2/), `timbre-v3.0` has [34 voices](https://docs.gnani.ai/api/TTS/available-voices#timbre-v3-0-voices), including `Arko`.
+The service supports `speed` values of `0.8`, `1.0` and `1.2` on v3.0. The numeric range on v2.5 is `0.85` to `1.15`. See [TTS limits](https://docs.gnani.ai/api/TTS/limits).
 
 ### timbre-v2.0 (4 voices)
 
